@@ -103,7 +103,7 @@ const URLAUB_BLOCK_MSG =
   "Urlaub bitte über die Urlaubsplanung beantragen. Nach Genehmigung erscheint er automatisch im Kalender.";
 
 function openUrlaubsplanung() {
-  const ORIGIN = "https://pgoutzeris-stack.github.io";
+  const ORIGIN = location.origin;
   closeModal(els.modalOvl);
   if (window.parent !== window) {
     window.parent.postMessage({ type: "roots-open-view", view: "vacation" }, ORIGIN);
@@ -1194,7 +1194,7 @@ function startLiveRefresh() {
     if (!document.hidden) refreshCalendarFromServer();
   });
   window.addEventListener("message", (event) => {
-    if (event.source !== window.parent || event.origin !== "https://pgoutzeris-stack.github.io") return;
+    if (event.source !== window.parent || event.origin !== location.origin) return;
     const type = event.data?.type;
     if (type === "roots-refresh-team-calendar" || type === "roots-vacation-approved") {
       refreshCalendarFromServer();
